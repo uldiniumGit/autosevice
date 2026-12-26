@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}О сервисе — TORQUE{% endblock %}
+{% block content %}
+<div class="wrap inner">
+<a class="back" href="/">← Главная</a>
+<section class="split">
+<div>
+<h1>О сервисе</h1>
+<p>TORQUE — независимый автосервис в Екатеринбурге. В ремонтной зоне четыре поста с подъёмниками, рядом — участок компьютерной диагностики и шиномонтаж.</p>
+<p>Здесь можно за один визит пройти плановое ТО, проверить тормоза и сменить резину. Если в дороге загорелся индикатор на панели, начнём с чтения ошибок и проверки нужного узла.</p>
+<div class="actions"><button data-book>Записаться {{icon('arrow')}}</button><a class="link" href="/services">Услуги и цены</a></div>
+</div>
+<img src="/static/hall.webp" alt="Рабочие посты TORQUE">
+</section>
+<section class="process">
+<h2>Как проходит ремонт</h2>
+<div class="tiles">
+{% for title, detail in [('Осмотр','Уточняем, что вас беспокоит, и проверяем автомобиль.'),('Смета','Вместе выбираем запчасти и согласуем стоимость работ.'),('Ремонт','Если находим дополнительные неисправности, сначала звоним вам.'),('Гарантия','Проверяем результат и даём гарантию на работы до 12 месяцев.')] %}
+<div><span class="number">0{{loop.index}}</span><strong>{{title}}</strong><p>{{detail}}</p></div>
+{% endfor %}
+</div>
+</section>
+</div>
+{% endblock %}

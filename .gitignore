@@ -1,0 +1,13 @@
+.env*
+!.env.example
+.local/
+.venv/
+.idea/
+.vscode/
+__pycache__/
+*.log
+*.db*
+*.sqlite*
+/data/
+.pytest_cache/
+Thumbs.db

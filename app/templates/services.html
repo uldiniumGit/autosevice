@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Услуги и цены — TORQUE, Екатеринбург{% endblock %}
+{% block content %}
+<div class="wrap prices">
+<a class="back" href="/">← Главная</a>
+<h1>Услуги и цены</h1>
+<p>Цены за работу для легковых автомобилей. Запчасти и расходные материалы оплачиваются отдельно.</p>
+<div class="filters" role="group" aria-label="Категория услуг" hidden>
+<button aria-pressed="true" data-filter="">Все услуги</button>
+{% for category in services|map(attribute="group")|unique %}
+<button aria-pressed="false" data-filter="{{category}}">{{category}}</button>
+{% endfor %}
+</div>
+<div class="list" aria-live="polite">
+{% for s in services %}
+<article data-group="{{s.group}}">
+<div><h2>{{s.name}}</h2><p>{{s.detail}}</p></div>
+<b>{{price(s)}}</b>
+<button class="outline" data-book="{{s.id}}" aria-label="Записаться · {{s.name}}">Записаться {{icon('arrow')}}</button>
+</article>
+{% endfor %}
+</div>
+<p>Итоговую стоимость согласуем после осмотра. Гарантия на работы до 12 месяцев.</p>
+</div>
+{% endblock %}

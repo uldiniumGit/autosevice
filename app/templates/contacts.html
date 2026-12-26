@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Контакты — TORQUE, Екатеринбург{% endblock %}
+{% block content %}
+{% set coords = company.point.split(',')|reverse|join(',') %}
+<div class="wrap inner">
+<a class="back" href="/">← Главная</a>
+<section class="split contacts">
+<div>
+<h1>Контакты</h1>
+<div class="detail">{{icon('pin')}}<div><small>{{company.city}}</small>{{company.address}}</div></div>
+<div class="detail">{{icon('time')}}<div><small>Время работы</small>{{company.hours}}</div></div>
+<div class="detail">{{icon('phone')}}<div><small>Телефон</small><a href="tel:{{company.phone|replace(' ','')}}">{{company.phone}}</a></div></div>
+<button data-book>{{icon('calendar')}} Записаться</button>
+<small>Адрес и телефон демонстрационные.</small>
+</div>
+<div>
+<iframe title="Карта проезда на Машинную" src="https://www.google.com/maps?q={{coords}}&amp;hl=ru&amp;z=16&amp;output=embed" allowfullscreen></iframe>
+<a class="link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query={{coords}}">Открыть в Google Картах {{icon('arrow')}}</a>
+</div>
+</section>
+</div>
+{% endblock %}

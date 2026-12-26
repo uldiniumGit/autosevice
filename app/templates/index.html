@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+{% set parts = [
+  ('oil', 'Двигатель', 'Замена масла', 503, 425, 'M503 425 L366 288 V150'),
+  ('brakes', 'Тормоза', 'Замена колодок', 879, 705, 'M879 705 L1035 861 H1210'),
+  ('scan', 'Электроника', 'Диагностика', 889, 300, 'M889 300 L742 134 H344'),
+  ('suspension', 'Подвеска', 'Замена стойки стабилизатора', 1459, 364, 'M1459 364 L1340 245 V80'),
+  ('tires', 'Колёса', 'Шиномонтаж', 1546, 602, 'M1546 602 L1546 730 L1420 856 H1320')
+] %}
+<section class="hero" data-active="oil">
+  <div class="wrap">
+    <div class="stage">
+      <div class="intro">
+        <a href="/contacts" class="location">{{icon('pin')}} {{company.city}}, {{company.address}}</a>
+        <h1>Автосервис <br>на Машинной<span>.</span></h1>
+        <p>Диагностика, обслуживание и ремонт легковых автомобилей с гарантией до 12 месяцев.</p>
+        <div class="actions">
+          <button data-book>Записаться {{icon('arrow')}}</button>
+          <a class="link" href="/services">Все услуги и цены {{icon('arrow')}}</a>
+        </div>
+      </div>
+      <div class="explorer" role="group" aria-label="Интерактивная схема автомобиля">
+        <div class="vehicle">
+          {% include "vehicle.html" %}
+          {% for id,part,work,x,y,line in parts %}
+          {% set s=services|selectattr('id','equalto',id)|first %}
+          <button class="pin" style="--x:{{x/1672*100}}%;--y:{{y/941*100}}%" data-part="{{id}}"
+                  aria-label="{{part}}. {{work}}, {{price(s)}}" aria-pressed="{{'true' if loop.first else 'false'}}"></button>
+          {% endfor %}
+        </div>
+        <div class="offers" aria-live="polite" aria-atomic="true">
+          {% for id,part,work,x,y,line in parts %}
+          {% set s=services|selectattr('id','equalto',id)|first %}
+          <button class="offer" data-book="{{id}}" aria-label="Записаться · {{work}} · {{price(s)}}" {% if not loop.first %}hidden{% endif %}>
+            <span><strong>{{work}}</strong><b>{{price(s)}}</b></span>
+            <span class="book-link">Записаться</span>{{icon('arrow')}}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="parts" role="group" aria-label="Выберите узел автомобиля">
+    {% for id,part,work,x,y,line in parts %}
+      <button data-part="{{id}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{icon('part-'+id)}}{{part}}</button>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="feature">
+  <div class="photos" aria-label="Фотографии автосервиса" aria-roledescription="Карусель" role="group">
+    <div class="frames">
+      <img src="/static/bay.webp" alt="Audi на подъёмнике в ремонтном боксе" loading="lazy">
+      <img src="/static/tech.webp" alt="Механик осматривает подвеску" aria-hidden="true" loading="lazy">
+      <img src="/static/hall.webp" alt="Ремонтная зона с четырьмя постами" aria-hidden="true" loading="lazy">
+    </div>
+    <div class="gallery" hidden>
+      <div class="steps">
+        {% for subject in ['Автомобиль на подъёмнике', 'Осмотр подвески', 'Ремонтная зона'] %}
+        <button aria-label="{{subject}}" aria-pressed="{{'true' if loop.first else 'false'}}"></button>
+        {% endfor %}
+      </div>
+      <button class="prev" aria-label="Предыдущее фото">{{icon('arrow')}}</button>
+      <button class="next" aria-label="Следующее фото">{{icon('arrow')}}</button>
+    </div>
+  </div>
+  <div>
+    <h2>Сначала осмотр,<br>затем ремонт</h2>
+    <p>Мастер покажет, какие детали износились, и объяснит, что нужно заменить сейчас, а что можно отложить до следующего ТО.</p>
+    <p>Запчасти и стоимость работ согласуем с вами до начала ремонта.</p>
+    <a class="link" href="/about">О сервисе {{icon('arrow')}}</a>
+  </div>
+</section>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{# All contours and pin positions use the original 1672 × 941 artwork coordinates. #}
+{% set rearTire = 'M1406 630 L1459 610 C1467 486 1490 408 1537 376 C1582 346 1623 402 1619 495 C1616 587 1579 668 1539 665 C1480 665 1433 661 1406 630Z' %}
+<svg class="cutaway" viewBox="0 0 1672 941" aria-hidden="true">
+  <defs>
+    <path id="shape-oil" d="M213 491 L247 456 278 424 300 418 329 440 357 395 401 386 477 369 548 355 637 368 668 379 688 414 712 433 704 455 628 497 611 531 543 540 405 547 392 511 377 477 326 505 260 523 221 509Z"/>
+    <path id="shape-scan" d="M500 295 Q715 242 843 291 Q948 244 991 316 L967 347 540 308Z"/>
+    <path id="shape-suspension" d="M808 440 Q843 428 857 451 L850 551 807 565 803 464Z M1447 339 Q1472 323 1493 349 L1485 436 1445 444Z"/>
+    <ellipse id="shape-brakes" cx="876" cy="702" rx="69" ry="111" transform="rotate(8 876 702)"/>
+    {# Trace the visible sidewalls along the fenders. Elliptical cutouts follow the two rims. #}
+    <path id="shape-tires" fill-rule="evenodd" clip-rule="evenodd" d="
+      {{rearTire}}
+      M1502 513 A52 125 6.5 1 0 1610 525 A52 125 6.5 1 0 1502 513Z
+      M726 846 L767 838 C780 756 775 687 819 602
+      C848 545 879 519 909 524 C965 531 1008 594 1002 682
+      C995 792 936 892 861 887 C807 883 758 876 726 846Z
+      M817.4 696.4 A87 156 8.3 1 0 989.6 721.6 A87 156 8.3 1 0 817.4 696.4Z"/>
+    <filter id="warm" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1.68 .20 .07 0 .14   .09 .76 .07 0 .025   .01 .04 .30 0 .0   0 0 0 1 0"/>
+    </filter>
+    {% for id,part,work,x,y,line in parts %}
+    <clipPath id="clip-{{id}}"><use href="#shape-{{id}}"/></clipPath>
+    {% endfor %}
+  </defs>
+  <image id="chassis" href="/static/cutaway.webp" width="1672" height="941"/>
+  {% for id,part,work,x,y,line in parts %}
+  <g class="lit" data-highlight="{{id}}" {% if loop.first %}data-visible{% endif %}>
+    <g clip-path="url(#clip-{{id}})"><use href="#chassis" filter="url(#warm)"/></g>
+    <use href="#shape-{{id}}" class="rim"/>
+    <path d="{{line}}" class="leader"/>
+  </g>
+  {% endfor %}
+  {# Reuse each highlighted contour with extra hit padding. Only the rear wheel selects tires. #}
+  <g class="targets">
+    <use data-part="oil" href="#shape-oil" stroke-width="136"/>
+    <use data-part="scan" href="#shape-scan" stroke-width="76"/>
+    <use data-part="suspension" href="#shape-suspension" stroke-width="100"/>
+    <use data-part="brakes" href="#shape-brakes" stroke-width="90"/>
+    <path data-part="tires" d="{{rearTire}}" stroke-width="18"/>
+  </g>
+</svg>
